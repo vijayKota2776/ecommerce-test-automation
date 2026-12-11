@@ -1,0 +1,13 @@
+{
+  "name": "nopcommerce-cypress-automation",
+  "version": "1.0.0",
+  "description": "Cypress end-to-end test automation for nopCommerce Demo Store",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "test": "cypress run"
+  },
+  "devDependencies": {
+    "cypress": "^13.17.0"
+  }
+}
