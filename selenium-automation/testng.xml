@@ -7,7 +7,12 @@
 
     <test name="E-commerce Functional Tests">
         <classes>
-            <!-- Test classes will be registered here in Step 2 -->
+            <class name="tests.ProductSearchTest"/>
+            <class name="tests.UserRegistrationTest"/>
+            <class name="tests.UserLoginTest"/>
+            <class name="tests.WishlistTest"/>
+            <class name="tests.ShoppingCartTest"/>
+            <class name="tests.CheckoutTest"/>
         </classes>
     </test>
 </suite>
