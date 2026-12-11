@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="nopCommerce Automation Suite" verbose="1">
+    <listeners>
+        <listener class-name="listeners.TestListener"/>
+    </listeners>
+
+    <test name="E-commerce Functional Tests">
+        <classes>
+            <!-- Test classes will be registered here in Step 2 -->
+        </classes>
+    </test>
+</suite>

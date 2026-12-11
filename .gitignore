@@ -1,0 +1,28 @@
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# Maven / Java build outputs
+selenium-automation/target/
+*.class
+
+# Generated test outputs (logs, screenshots, reports)
+selenium-automation/logs/*.log
+selenium-automation/screenshots/*.png
+selenium-automation/reports/*.html
+selenium-automation/test-output/
+screenshots/*.png
+
+# Cypress / Node
+cypress-automation/node_modules/
+cypress-automation/cypress/screenshots/
+cypress-automation/cypress/videos/
+cypress-automation/cypress/downloads/
+
+# JMeter generated reports
+performance-testing/reports/*.jtl
+performance-testing/reports/*/
