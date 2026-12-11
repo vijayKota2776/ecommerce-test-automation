@@ -231,10 +231,10 @@ nopcommerce-ecommerce-test-automation/
 │   └── reports/
 │
 ├── documentation/
-│   ├── defect-report.md
-│   ├── traceability-matrix.md
-│   ├── test-plan.md
-│   └── test-cases.md
+│   ├── defect-report.pdf
+│   ├── traceability-matrix.pdf
+│   ├── test-plan.pdf
+│   └── test-cases.pdf
 │
 ├── screenshots/
 ├── Jenkinsfile

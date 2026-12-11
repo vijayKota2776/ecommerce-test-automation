@@ -53,11 +53,7 @@ public abstract class BasePage {
     }
 
     protected boolean isDisplayed(By locator) {
-        try {
-            return waitHelper.waitForVisibility(locator).isDisplayed();
-        } catch (Exception e) {
-            return false;
-        }
+        return driver.findElements(locator).stream().anyMatch(WebElement::isDisplayed);
     }
 
     public String getPageTitle() {

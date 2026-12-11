@@ -38,11 +38,12 @@ public class CheckoutPage extends BasePage {
             String phoneNumber
     ) {
         logger.info("Completing billing address step");
+        waitHelper.waitForClickability(BILLING_CONTINUE_BUTTON);
         if (isDisplayed(BILLING_COUNTRY)) {
             new Select(waitHelper.waitForVisibility(BILLING_COUNTRY)).selectByVisibleText(country);
-            Select stateSelect = new Select(waitHelper.waitForVisibility(BILLING_STATE));
-            if (stateSelect.getOptions().size() > 1) {
-                stateSelect.selectByVisibleText(state);
+            if (state != null && !state.isBlank()) {
+                waitHelper.waitForSelectOption(BILLING_STATE, state);
+                new Select(waitHelper.waitForVisibility(BILLING_STATE)).selectByVisibleText(state);
             }
             type(BILLING_CITY, city);
             type(BILLING_ADDRESS_1, address1);

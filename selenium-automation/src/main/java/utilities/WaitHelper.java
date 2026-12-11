@@ -2,9 +2,11 @@ package utilities;
 
 import config.ConfigReader;
 import org.openqa.selenium.By;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
@@ -55,5 +57,15 @@ public class WaitHelper {
 
     public boolean waitForInvisibility(By locator) {
         return wait.until(ExpectedConditions.invisibilityOfElementLocated(locator));
+    }
+
+    /**
+     * Waits for an asynchronously populated select dropdown to contain an option with the given text.
+     */
+    public boolean waitForSelectOption(By selectLocator, String visibleText) {
+        return wait.ignoring(StaleElementReferenceException.class).until(driver -> {
+            List<WebElement> options = new Select(driver.findElement(selectLocator)).getOptions();
+            return options.stream().anyMatch(opt -> visibleText.equals(opt.getText().trim()));
+        });
     }
 }

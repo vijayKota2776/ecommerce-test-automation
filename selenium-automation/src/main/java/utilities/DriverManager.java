@@ -40,7 +40,9 @@ public final class DriverManager {
 
         webDriver.manage().timeouts().implicitlyWait(Duration.ofSeconds(ConfigReader.getInt("implicit.wait.seconds")));
         webDriver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(ConfigReader.getInt("page.load.timeout.seconds")));
-        webDriver.manage().window().maximize();
+        if (!headless) {
+            webDriver.manage().window().maximize();
+        }
 
         DRIVER.set(webDriver);
         return webDriver;

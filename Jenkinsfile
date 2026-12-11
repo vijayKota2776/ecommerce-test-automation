@@ -43,7 +43,7 @@ pipeline {
             steps {
                 dir('cypress-automation') {
                     sh 'npm ci'
-                    sh "npx cypress run --config baseUrl=${params.BASE_URL}"
+                    sh "unset ELECTRON_RUN_AS_NODE && npx cypress run --config baseUrl=${params.BASE_URL}"
                 }
             }
         }
@@ -54,22 +54,28 @@ pipeline {
             }
             steps {
                 sh """
+                    rm -rf performance-testing/reports/normal-load-html performance-testing/reports/moderate-load-html performance-testing/reports/stress-test-html
+                    rm -f performance-testing/reports/*.jtl
                     jmeter -n -t performance-testing/test-plans/normal-load.jmx \
                         -Jprotocol=${params.JMETER_PROTOCOL} -Jhost=${params.JMETER_HOST} -Jport=${params.JMETER_PORT} \
-                        -l performance-testing/reports/normal-load-results.jtl
+                        -l performance-testing/reports/normal-load-results.jtl \
+                        -e -o performance-testing/reports/normal-load-html
                     jmeter -n -t performance-testing/test-plans/moderate-load.jmx \
                         -Jprotocol=${params.JMETER_PROTOCOL} -Jhost=${params.JMETER_HOST} -Jport=${params.JMETER_PORT} \
-                        -l performance-testing/reports/moderate-load-results.jtl
+                        -l performance-testing/reports/moderate-load-results.jtl \
+                        -e -o performance-testing/reports/moderate-load-html
                     jmeter -n -t performance-testing/test-plans/stress-test.jmx \
                         -Jprotocol=${params.JMETER_PROTOCOL} -Jhost=${params.JMETER_HOST} -Jport=${params.JMETER_PORT} \
-                        -l performance-testing/reports/stress-test-results.jtl
+                        -l performance-testing/reports/stress-test-results.jtl \
+                        -e -o performance-testing/reports/stress-test-html
                 """
             }
         }
 
         stage('Reporting') {
             steps {
-                echo 'Test reports generated in selenium-automation/reports/ and performance-testing/reports/.'
+                junit allowEmptyResults: true, testResults: 'selenium-automation/target/surefire-reports/junitreports/*.xml'
+                echo 'Extent Reports and JMeter HTML dashboards generated under selenium-automation/reports/ and performance-testing/reports/.'
             }
         }
 

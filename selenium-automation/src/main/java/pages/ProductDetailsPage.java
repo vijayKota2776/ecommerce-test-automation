@@ -9,8 +9,8 @@ import org.openqa.selenium.WebDriver;
 public class ProductDetailsPage extends BasePage {
 
     private static final By PRODUCT_NAME = By.cssSelector("div.product-name h1");
-    private static final By ADD_TO_WISHLIST_BUTTON = By.cssSelector("button[id^='add-to-wishlist-button-']");
-    private static final By ADD_TO_CART_BUTTON = By.cssSelector("button[id^='add-to-cart-button-']");
+    private static final By ADD_TO_WISHLIST_BUTTON = By.cssSelector("#product-details-form button[id^='add-to-wishlist-button-']");
+    private static final By ADD_TO_CART_BUTTON = By.cssSelector("#product-details-form button[id^='add-to-cart-button-']");
     private static final By BAR_NOTIFICATION_CONTENT = By.cssSelector("div.bar-notification p.content");
     private static final By BAR_NOTIFICATION_CLOSE = By.cssSelector("div.bar-notification span.close");
 

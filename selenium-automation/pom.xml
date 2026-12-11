@@ -15,8 +15,11 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>17</maven.compiler.release>
+        <base.url>https://demo.nopcommerce.com/</base.url>
         <browser>chrome</browser>
         <headless>false</headless>
+        <search.keyword>Laptop</search.keyword>
+        <cart.product.keyword>HTC</cart.product.keyword>
         <selenium.version>4.27.0</selenium.version>
         <testng.version>7.10.2</testng.version>
         <extentreports.version>5.1.2</extentreports.version>
@@ -75,12 +78,16 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.2</version>
                 <configuration>
+                    <workingDirectory>${project.basedir}</workingDirectory>
                     <suiteXmlFiles>
                         <suiteXmlFile>testng.xml</suiteXmlFile>
                     </suiteXmlFiles>
                     <systemPropertyVariables>
+                        <base.url>${base.url}</base.url>
                         <browser>${browser}</browser>
                         <headless>${headless}</headless>
+                        <search.keyword>${search.keyword}</search.keyword>
+                        <cart.product.keyword>${cart.product.keyword}</cart.product.keyword>
                     </systemPropertyVariables>
                 </configuration>
             </plugin>

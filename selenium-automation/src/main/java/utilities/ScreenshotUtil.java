@@ -38,6 +38,7 @@ public final class ScreenshotUtil {
         String sanitizedName = testName.replaceAll("[^a-zA-Z0-9_-]", "_");
         String fileName = sanitizedName + "_" + LocalDateTime.now().format(TIMESTAMP_FORMAT) + ".png";
         Path screenshotsDir = Paths.get(ConfigReader.get("screenshots.dir", "screenshots"));
+        Path reportsDir = Paths.get(ConfigReader.get("reports.dir", "reports"));
 
         try {
             Files.createDirectories(screenshotsDir);
@@ -45,7 +46,10 @@ public final class ScreenshotUtil {
             Path destination = screenshotsDir.resolve(fileName);
             Files.copy(source, destination, StandardCopyOption.REPLACE_EXISTING);
             LOGGER.info("Saved failure screenshot: {}", destination.toAbsolutePath());
-            return destination.toAbsolutePath().toString();
+
+            Path relativePath = reportsDir.toAbsolutePath().normalize()
+                    .relativize(destination.toAbsolutePath().normalize());
+            return relativePath.toString().replace('\\', '/');
         } catch (IOException e) {
             LOGGER.error("Failed to save screenshot for test {}: {}", testName, e.getMessage());
             return null;

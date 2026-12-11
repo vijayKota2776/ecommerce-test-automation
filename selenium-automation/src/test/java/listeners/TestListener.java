@@ -53,13 +53,17 @@ public class TestListener implements ITestListener {
                 test.fail("Test failed: " + testName);
             }
 
-            WebDriver driver = DriverManager.getDriver();
-            if (driver != null) {
-                String screenshotPath = ScreenshotUtil.captureScreenshot(driver, testName);
-                if (screenshotPath != null) {
-                    test.fail("Failure Screenshot",
-                            MediaEntityBuilder.createScreenCaptureFromPath(screenshotPath).build());
+            Object captured = result.getAttribute("screenshotPath");
+            String screenshotPath = captured instanceof String path ? path : null;
+            if (screenshotPath == null) {
+                WebDriver driver = DriverManager.getDriver();
+                if (driver != null) {
+                    screenshotPath = ScreenshotUtil.captureScreenshot(driver, testName);
                 }
+            }
+            if (screenshotPath != null) {
+                test.fail("Failure Screenshot",
+                        MediaEntityBuilder.createScreenCaptureFromPath(screenshotPath).build());
             }
         }
         ExtentReportManager.removeTest();
