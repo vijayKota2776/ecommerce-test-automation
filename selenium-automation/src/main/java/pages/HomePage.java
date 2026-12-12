@@ -61,6 +61,7 @@ public class HomePage extends BasePage {
         if (isUserLoggedIn()) {
             logger.info("Logging out current user");
             click(LOGOUT_LINK);
+            waitHelper.waitForVisibility(LOGIN_LINK);
         }
     }
 

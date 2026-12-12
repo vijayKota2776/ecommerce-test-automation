@@ -59,6 +59,9 @@ public class TestListener implements ITestListener {
                 WebDriver driver = DriverManager.getDriver();
                 if (driver != null) {
                     screenshotPath = ScreenshotUtil.captureScreenshot(driver, testName);
+                    if (screenshotPath != null) {
+                        result.setAttribute("screenshotPath", screenshotPath);
+                    }
                 }
             }
             if (screenshotPath != null) {

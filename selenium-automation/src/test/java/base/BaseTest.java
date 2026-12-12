@@ -35,7 +35,10 @@ public abstract class BaseTest {
 
     @AfterMethod(alwaysRun = true)
     public void tearDown(ITestResult result) {
-        if (result != null && result.getStatus() == ITestResult.FAILURE && driver != null) {
+        if (result != null
+                && result.getStatus() == ITestResult.FAILURE
+                && result.getAttribute("screenshotPath") == null
+                && driver != null) {
             String screenshotPath = ScreenshotUtil.captureScreenshot(driver, result.getMethod().getMethodName());
             if (screenshotPath != null) {
                 result.setAttribute("screenshotPath", screenshotPath);

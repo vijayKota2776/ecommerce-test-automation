@@ -22,7 +22,7 @@ public class CheckoutPage extends BasePage {
     private static final By PAYMENT_INFO_CONTINUE_BUTTON = By.cssSelector("#payment-info-buttons-container button.payment-info-next-step-button");
     private static final By CONFIRM_ORDER_BUTTON = By.cssSelector("#confirm-order-buttons-container button.confirm-order-next-step-button");
 
-    private static final By ORDER_CONFIRMATION_TITLE = By.cssSelector("div.order-completed div.title strong");
+    private static final By ORDER_CONFIRMATION_TITLE = By.cssSelector("div.order-completed .title");
     private static final By ORDER_NUMBER = By.cssSelector("div.order-number strong");
 
     public CheckoutPage(WebDriver driver) {
@@ -55,12 +55,29 @@ public class CheckoutPage extends BasePage {
 
     public void continueShippingMethod() {
         logger.info("Completing shipping method step");
-        click(SHIPPING_METHOD_CONTINUE_BUTTON);
+        waitHelper.waitForAnyClickable(
+                SHIPPING_METHOD_CONTINUE_BUTTON,
+                PAYMENT_METHOD_CONTINUE_BUTTON,
+                PAYMENT_INFO_CONTINUE_BUTTON
+        );
+        if (isDisplayed(SHIPPING_METHOD_CONTINUE_BUTTON)) {
+            click(SHIPPING_METHOD_CONTINUE_BUTTON);
+        } else {
+            logger.info("Shipping method step skipped automatically by checkout flow");
+        }
     }
 
     public void continuePaymentMethod() {
         logger.info("Completing payment method step");
-        click(PAYMENT_METHOD_CONTINUE_BUTTON);
+        waitHelper.waitForAnyClickable(
+                PAYMENT_METHOD_CONTINUE_BUTTON,
+                PAYMENT_INFO_CONTINUE_BUTTON
+        );
+        if (isDisplayed(PAYMENT_METHOD_CONTINUE_BUTTON)) {
+            click(PAYMENT_METHOD_CONTINUE_BUTTON);
+        } else {
+            logger.info("Payment method step skipped automatically by checkout flow");
+        }
     }
 
     public void continuePaymentInfo() {

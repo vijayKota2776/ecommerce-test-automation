@@ -13,6 +13,7 @@ public class LoginPage extends BasePage {
     private static final By REMEMBER_ME_CHECKBOX = By.id("RememberMe");
     private static final By LOGIN_BUTTON = By.cssSelector("button.login-button");
     private static final By ERROR_MESSAGE = By.cssSelector("div.message-error");
+    private static final By LOGIN_OUTCOME = By.cssSelector("a.ico-logout, div.message-error");
 
     public LoginPage(WebDriver driver) {
         super(driver);
@@ -30,6 +31,7 @@ public class LoginPage extends BasePage {
             click(REMEMBER_ME_CHECKBOX);
         }
         click(LOGIN_BUTTON);
+        waitHelper.waitForVisibility(LOGIN_OUTCOME);
         return new HomePage(driver);
     }
 

@@ -60,6 +60,22 @@ public class WaitHelper {
     }
 
     /**
+     * Waits until any element matching one of the provided locators is visible and enabled.
+     */
+    public WebElement waitForAnyClickable(By... locators) {
+        return wait.ignoring(StaleElementReferenceException.class).until(driver -> {
+            for (By locator : locators) {
+                for (WebElement el : driver.findElements(locator)) {
+                    if (el.isDisplayed() && el.isEnabled()) {
+                        return el;
+                    }
+                }
+            }
+            return null;
+        });
+    }
+
+    /**
      * Waits for an asynchronously populated select dropdown to contain an option with the given text.
      */
     public boolean waitForSelectOption(By selectLocator, String visibleText) {

@@ -11,15 +11,17 @@ import java.util.List;
  */
 public class SearchResultsPage extends BasePage {
 
-    private static final By PRODUCT_ITEMS = By.cssSelector("div.product-item");
-    private static final By PRODUCT_TITLES = By.cssSelector("div.product-item h2.product-title a");
+    private static final By PRODUCT_ITEMS = By.cssSelector(".product-item");
+    private static final By PRODUCT_TITLES = By.cssSelector(".product-item h2.product-title a");
     private static final By NO_RESULT_MESSAGE = By.cssSelector("div.no-result");
+    private static final By SEARCH_OUTCOME = By.cssSelector(".product-item, div.no-result");
 
     public SearchResultsPage(WebDriver driver) {
         super(driver);
     }
 
     public boolean hasResults() {
+        waitHelper.waitForVisibility(SEARCH_OUTCOME);
         return !driver.findElements(PRODUCT_ITEMS).isEmpty();
     }
 
