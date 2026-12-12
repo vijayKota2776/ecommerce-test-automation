@@ -232,6 +232,7 @@ nopcommerce-ecommerce-test-automation/
 │
 ├── documentation/
 │   ├── defect-report.pdf
+│   ├── project-report.pdf
 │   ├── traceability-matrix.pdf
 │   ├── test-plan.pdf
 │   └── test-cases.pdf
